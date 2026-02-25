@@ -1,0 +1,70 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login - SocialApp</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 dark:bg-gray-900 flex items-center justify-center min-h-screen">
+
+    <div class="bg-white dark:bg-gray-800 shadow-xl rounded-2xl p-8 w-full max-w-md">
+
+        <!-- Title -->
+        <h2 class="text-3xl font-bold text-center text-gray-800 dark:text-white mb-6">
+            SocialApp
+        </h2>
+
+        <p class="text-center text-gray-500 dark:text-gray-400 mb-6">
+            Login to your account
+        </p>
+
+        <!-- Error Messages -->
+        {% if form.errors %}
+        <div class="bg-red-100 text-red-600 px-4 py-2 rounded-lg mb-4 text-sm">
+            Invalid username or password.
+        </div>
+        {% endif %}
+
+        <!-- Login Form -->
+        <form method="POST" class="space-y-4">
+            {% csrf_token %}
+
+            <div>
+                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">
+                    Username
+                </label>
+                <input type="text" name="username"
+                       class="mt-1 w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none dark:bg-gray-700 dark:border-gray-600 dark:text-white"
+                       required>
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">
+                    Password
+                </label>
+                <input type="password" name="password"
+                       class="mt-1 w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none dark:bg-gray-700 dark:border-gray-600 dark:text-white"
+                       required>
+            </div>
+
+            <button type="submit"
+                    class="w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition duration-200">
+                Login
+            </button>
+        </form>
+
+        <!-- Register Link -->
+        <p class="text-center text-sm text-gray-600 dark:text-gray-400 mt-6">
+            Don't have an account?
+            <a href="{% url 'register' %}" class="text-blue-600 hover:underline">
+                Register
+            </a>
+        </p>
+
+    </div>
+
+</body>
+</html>
+
+

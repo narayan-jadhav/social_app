@@ -1,0 +1,7 @@
+<h2>Edit Post</h2>
+
+<form method="POST">
+    {% csrf_token %}
+    <input type="text" name="caption" value="{{ post.caption }}">
+    <button type="submit">Update</button>
+</form>

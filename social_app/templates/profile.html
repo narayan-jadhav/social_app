@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="max-w-4xl mx-auto bg-white rounded-xl shadow-md p-6 mt-6">
+
+    <div class="flex justify-between items-center">
+
+        <div>
+            <h2 class="text-2xl font-bold">
+                {{ user_profile.username }}
+            </h2>
+<div class="flex space-x-6 mt-3">
+    <span><strong>{{ followers_count }}</strong> Followers</span>
+    <span><strong>{{ following_count }}</strong> Following</span>
+    </div>
+        </div>
+
+{% if request.user != user_profile %}
+<form method="POST" action="{% url 'follow_unfollow' user_profile.id %}">
+    {% csrf_token %}
+    {% if is_following %}
+        <button class="bg-red-500 text-white px-4 py-1 rounded hover:bg-red-600">
+            Unfollow
+        </button>
+    {% else %}
+        <button class="bg-blue-500 text-white px-4 py-1 rounded hover:bg-blue-600">
+            Follow
+        </button>
+    {% endif %}
+</form>
+{% endif %}
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+

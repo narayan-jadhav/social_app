@@ -1,0 +1,85 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Social App</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+<script>
+    tailwind.config = {
+        darkMode: 'class'
+    }
+</script>
+
+</head>
+<body class="bg-gray-100 dark:bg-gray-900 dark:text-white">
+
+
+    <!-- Navbar -->
+    <nav class="bg-white dark:bg-gray-800 shadow-sm border-b dark:border-gray-700">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center">
+
+        <!-- Logo -->
+        <h1 class="text-2xl font-bold tracking-wide">
+            SocialApp
+        </h1>
+
+        <!-- Menu -->
+        <div class="flex items-center space-x-6 text-sm font-medium text-gray-700 dark:text-gray-200">
+            <a href="{% url 'home' %}" class="hover:text-blue-600">Home</a>
+            <a href="{% url 'profile' request.user.id %}" class="hover:text-blue-600">Profile</a>
+            <a href="{% url 'create_post' %}" class="hover:text-blue-600">Create</a>
+              <!-- Dark Mode Toggle -->
+            <button onclick="toggleDarkMode()" 
+                    class="text-xl focus:outline-none">
+                <span id="theme-icon">🌙</span>
+            </button>
+
+            <form method="POST" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button class="text-red-500 hover:text-red-700">
+                    Logout
+                </button>
+            </form>
+        </div>
+    </div>
+</nav>
+
+
+     <div class="max-w-6xl mx-auto mt-8 grid grid-cols-12 gap-8 px-4">
+
+
+        {% block content %}
+        {% endblock %}
+
+    </div>
+</div>
+
+<script>
+    const icon = document.getElementById("theme-icon")
+
+    // Load saved theme
+    if (localStorage.theme === "dark") {
+        document.documentElement.classList.add("dark")
+        if(icon) icon.textContent = "☀️"
+    } else {
+        if(icon) icon.textContent = "🌙"
+    }
+
+    function toggleDarkMode() {
+        const html = document.documentElement
+
+        if (html.classList.contains("dark")) {
+            html.classList.remove("dark")
+            localStorage.theme = "light"
+            if(icon) icon.textContent = "🌙"
+        } else {
+            html.classList.add("dark")
+            localStorage.theme = "dark"
+            if(icon) icon.textContent = "☀️"
+        }
+    }
+</script>
+
+</body>
+</html>
+
